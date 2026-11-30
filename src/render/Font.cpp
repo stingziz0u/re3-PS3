@@ -455,6 +455,10 @@ CFont::ReloadFonts(uint8 set)
 			CTxdStore::LoadTxd(Slot, "MODELS/FONTS_J.TXD");
 			break;
 		}
+		// PS3: RemoveTxd set its reference count to 0: CGame::ShutDown's
+		// CTxdStore::GameShutdown then took the slot away and
+		// CFont::Shutdown's RemoveTxdSlot(Slot) found it gone (patch 100)
+		CTxdStore::AddRef(Slot);
 		CTxdStore::SetCurrentTxd(Slot);
 		Sprite[0].SetTexture("font2", "font2_mask");
 		if (set == FONT_LANGSET_JAPANESE) {
