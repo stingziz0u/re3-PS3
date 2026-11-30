@@ -9,7 +9,7 @@ natively on the PS3, with a hardware renderer on the RSX (a PS3 backend for
 librw), DualShock 3 controls in the PS2 style, and the game's data read from
 your own PC copy.
 
-> **Status: 1.6.2 alpha.** All of the game's missions, the odd jobs and the
+> **Status: 1.6.3 alpha.** All of the game's missions, the odd jobs and the
 > collectibles have been run through the automatic test on real hardware
 > without crashes, and the game has been played to 100% on a real PS3. Expect
 > bugs anyway and please report them with the log (see
@@ -28,6 +28,11 @@ your own PC copy.
 **No game data is included.** You need a legally purchased copy of GTA III
 for PC. The PKG only has the program, its icon and two re3 files (the
 PlayStation button icons and the controller picture of the settings page).
+
+## What's new in 1.6.3
+
+- Leaving to the XMB after choosing **Polish, Russian or Japanese** no
+  longer ends in an error (the game lost track of the language's font).
 
 ## What's new in 1.6.2
 
@@ -165,7 +170,7 @@ original):
 
 ## Installation
 
-1. Install `re3-ps3-1.6.2-alpha.pkg` on a PS3 with homebrew support (CFW or
+1. Install `re3-ps3-1.6.3-alpha.pkg` on a PS3 with homebrew support (CFW or
    HEN), e.g. copy it by FTP and install it with the package manager. It
    appears in the XMB as **re3**.
 2. The PKG creates `/dev_hdd0/game/RE3PS3000/USRDIR` with these empty
