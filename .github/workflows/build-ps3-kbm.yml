@@ -20,10 +20,17 @@ jobs:
       - name: Build re3-PS3 ELF & PKG
         working-directory: ps3
         run: |
-          export PS3DEV=${PS3DEV:-/usr/local/ps3dev}
-          export PSL1GHT=${PSL1GHT:-$PS3DEV}
+          PPU_RULES=$(find / -name "ppu_rules" 2>/dev/null | head -n 1)
+          if [ -z "$PPU_RULES" ]; then
+            echo "ERROR: ppu_rules not found in container!"
+            exit 1
+          fi
+          export PSL1GHT=$(dirname "$PPU_RULES")
+          export PS3DEV=${PS3DEV:-$(dirname "$PSL1GHT")}
           export PORTLIBS=${PORTLIBS:-$PS3DEV/portlibs/ppu}
-          export PATH="$PATH:$PS3DEV/bin:$PS3DEV/ppu/bin:$PS3DEV/spu/bin:$PORTLIBS/bin"
+          export PATH="$PATH:$PS3DEV/bin:$PS3DEV/ppu/bin:$PS3DEV/spu/bin:$PSL1GHT/bin:$PORTLIBS/bin"
+          echo "Using PS3DEV=$PS3DEV"
+          echo "Using PSL1GHT=$PSL1GHT"
           make clean
           make -j$(nproc)
           make pkg || true
