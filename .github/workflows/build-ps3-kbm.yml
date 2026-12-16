@@ -29,8 +29,10 @@ jobs:
           export PS3DEV=${PS3DEV:-$(dirname "$PSL1GHT")}
           export PORTLIBS=${PORTLIBS:-$PS3DEV/portlibs/ppu}
           export PATH="$PATH:$PS3DEV/bin:$PS3DEV/ppu/bin:$PS3DEV/spu/bin:$PSL1GHT/bin:$PORTLIBS/bin"
-          echo "Using PS3DEV=$PS3DEV"
-          echo "Using PSL1GHT=$PSL1GHT"
+
+          # Fix GCC 16 C++17/20 std::clamp & __glibcxx_assert clash with re3
+          printf '\nCXXFLAGS += -std=gnu++14 -U_GLIBCXX_ASSERTIONS -D_GLIBCXX_NO_ASSERT -Wno-deprecated-declarations\n' >> Makefile
+
           make clean
           make -j$(nproc) || make
           make pkg || true
