@@ -32,7 +32,7 @@ jobs:
           echo "Using PS3DEV=$PS3DEV"
           echo "Using PSL1GHT=$PSL1GHT"
           make clean
-          make -j$(nproc)
+          make -j$(nproc) || make
           make pkg || true
 
       - name: Collect Build Artifacts
