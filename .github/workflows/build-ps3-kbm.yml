@@ -9,7 +9,7 @@ jobs:
   build-ps3:
     runs-on: ubuntu-latest
     container:
-      image: ps3dev/ps3toolchain:latest
+      image: ps3dev/ps3dev:latest
 
     steps:
       - name: Checkout repository
@@ -20,6 +20,9 @@ jobs:
       - name: Build re3-PS3 ELF & PKG
         working-directory: ps3
         run: |
+          export PS3DEV=/usr/local/ps3dev
+          export PSL1GHT=$PS3DEV
+          export PATH=$PATH:$PS3DEV/bin:$PS3DEV/ppu/bin:$PS3DEV/spu/bin
           make clean
           make -j$(nproc)
           make pkg || true
