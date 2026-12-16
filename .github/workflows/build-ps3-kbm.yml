@@ -9,7 +9,7 @@ jobs:
   build-ps3:
     runs-on: ubuntu-latest
     container:
-      image: bucanero/ps3toolchain:latest
+      image: nyirsh/vitals-ps3-sdk:latest
 
     steps:
       - name: Checkout repository
@@ -20,10 +20,10 @@ jobs:
       - name: Build re3-PS3 ELF & PKG
         working-directory: ps3
         run: |
-          export PS3DEV=/usr/local/ps3dev
-          export PSL1GHT=$PS3DEV
-          export PORTLIBS=$PS3DEV/portlibs/ppu
-          export PATH=$PATH:$PS3DEV/bin:$PS3DEV/ppu/bin:$PS3DEV/spu/bin:$PORTLIBS/bin
+          export PS3DEV=${PS3DEV:-/usr/local/ps3dev}
+          export PSL1GHT=${PSL1GHT:-$PS3DEV}
+          export PORTLIBS=${PORTLIBS:-$PS3DEV/portlibs/ppu}
+          export PATH="$PATH:$PS3DEV/bin:$PS3DEV/ppu/bin:$PS3DEV/spu/bin:$PORTLIBS/bin"
           make clean
           make -j$(nproc)
           make pkg || true
