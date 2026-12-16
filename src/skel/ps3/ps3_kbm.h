@@ -2,7 +2,6 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-// Output state merged into DS3 pad in ps3_pad.cpp
 struct PS3KBMState {
     bool active;
 
@@ -15,6 +14,10 @@ struct PS3KBMState {
     bool l1, r1, l2, r2, l3, r3;
     bool start, select;
     bool dpad_up, dpad_down, dpad_left, dpad_right;
+
+    // Hybrid Numpad 0-9 state (Physical KP 0-9 + Hybrid Top-Row 0-9)
+    bool numpad[10];
+    bool hybrid_numpad_active;
 
     // Raw mouse deltas for PC-style camera / 1st-person aim
     float mouse_dx;
@@ -33,6 +36,5 @@ void ps3_kbm_init(const char* usrdir_path);
 void ps3_kbm_shutdown(void);
 void ps3_kbm_update(bool in_menu, bool in_vehicle, bool in_1st_aim, bool allow_rmb_aim, PS3KBMState* out);
 
-// Sensitivity controls (can also be hooked to Pause Menu later)
 void ps3_kbm_set_sensitivity(float sens);
 float ps3_kbm_get_sensitivity(void);
