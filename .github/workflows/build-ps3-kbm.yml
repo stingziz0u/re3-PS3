@@ -9,7 +9,7 @@ jobs:
   build-ps3:
     runs-on: ubuntu-latest
     container:
-      image: ps3dev/ps3dev:latest
+      image: bucanero/ps3toolchain:latest
 
     steps:
       - name: Checkout repository
@@ -22,7 +22,8 @@ jobs:
         run: |
           export PS3DEV=/usr/local/ps3dev
           export PSL1GHT=$PS3DEV
-          export PATH=$PATH:$PS3DEV/bin:$PS3DEV/ppu/bin:$PS3DEV/spu/bin
+          export PORTLIBS=$PS3DEV/portlibs/ppu
+          export PATH=$PATH:$PS3DEV/bin:$PS3DEV/ppu/bin:$PS3DEV/spu/bin:$PORTLIBS/bin
           make clean
           make -j$(nproc)
           make pkg || true
