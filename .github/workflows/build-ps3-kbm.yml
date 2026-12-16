@@ -30,19 +30,22 @@ jobs:
           export PORTLIBS=${PORTLIBS:-$PS3DEV/portlibs/ppu}
           export PATH="$PATH:$PS3DEV/bin:$PS3DEV/ppu/bin:$PS3DEV/spu/bin:$PSL1GHT/bin:$PORTLIBS/bin"
 
-          # Fix GCC 16 C++17/20 std::clamp & __glibcxx_assert clash with re3
-          printf '\nCXXFLAGS += -std=gnu++14 -U_GLIBCXX_ASSERTIONS -D_GLIBCXX_NO_ASSERT -Wno-deprecated-declarations\n' >> Makefile
+          # Force -std=gnu++14 on GCC 16 for all C++ compiles (fixes std::clamp & not1)
+          mkdir -p /tmp/cxxwrap
+          REAL_GXX=$(command -v powerpc64-ps3-elf-g++ || find / -name "powerpc64-ps3-elf-g++" 2>/dev/null | head -n 1)
+          echo "Using REAL_GXX=$REAL_GXX"
+          printf '#!/bin/sh\ncase " $* " in\n  *" -c "*) exec "%s" "$@" -std=gnu++14 -Wno-deprecated-declarations ;;\n  *) exec "%s" "$@" ;;\nesac\n' "$REAL_GXX" "$REAL_GXX" > /tmp/cxxwrap/powerpc64-ps3-elf-g++
+          chmod +x /tmp/cxxwrap/powerpc64-ps3-elf-g++
+          export PATH="/tmp/cxxwrap:$PATH"
 
           make clean
-          make -j$(nproc) || make
-          make pkg || true
+          make -j$(nproc) CXX=/tmp/cxxwrap/powerpc64-ps3-elf-g++ || make CXX=/tmp/cxxwrap/powerpc64-ps3-elf-g++
+          make pkg CXX=/tmp/cxxwrap/powerpc64-ps3-elf-g++ || true
 
       - name: Collect Build Artifacts
         run: |
           mkdir -p release_out
-          cp -f ps3/*.pkg release_out/ 2>/dev/null || true
-          cp -f ps3/*.self release_out/ 2>/dev/null || true
-          cp -f ps3/pkg/USRDIR/EBOOT.BIN release_out/ 2>/dev/null || true
+          find ps3 -maxdepth 4 \( -name "*.pkg" -o -name "*.self" -o -name "EBOOT.BIN" \) -exec cp -f {} release_out/ \;
           ls -la release_out/
 
       - name: Upload PS3 PKG / EBOOT
